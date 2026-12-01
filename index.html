@@ -295,7 +295,7 @@
         <span><i class="lg-plan"></i>Not set up</span>
       </div>
       <figure class="diagram">
-    <svg viewBox="0 0 1344 640" role="img" aria-label="Chain of stakeholders from CENTCOM to deployed personnel. ROAREE feeds the C-UAS operator directly and sends the track as CoT to a TAK server, which puts it on the map for the base commander, force protection lead, intelligence analyst and SECFOR. Reports go up the chain and orders come down.">
+    <svg viewBox="0 0 1344 640" role="img" aria-label="Chain of stakeholders from CENTCOM to deployed personnel. Our sensors and, planned, base sensors feed ROAREE. ROAREE feeds the C-UAS operator, sends the track as CoT to a TAK server and, planned, through ISA to FAAD-C2, and cues the chaser drone interceptor. Reports go up the chain and orders come down.">
       <rect class="box" x="440" y="20" width="780" height="58" rx="4"/>
       <text class="tb" x="456" y="44">CENTCOM</text><text class="s" x="456" y="64">U.S. Central Command · sponsor, COL Nate Huston (Ret.)</text>
       <line class="s-tick" x1="864" y1="32" x2="864" y2="66"/><text class="t" x="880" y="54">Requirement: track custody, open architecture</text>
@@ -322,18 +322,26 @@
       <line class="s-tick" x1="864" y1="564" x2="864" y2="598"/><text class="t" x="880" y="586">Shelter on order</text>
       <a href="#briefings"><rect class="box2" x="30" y="20" width="270" height="58" rx="4"/><text class="tb" x="46" y="44">Weekly briefings</text><text class="s" x="46" y="64">progress, demo, design choices</text></a>
       <line class="w" x1="300" y1="49.0" x2="438" y2="49.0" marker-end="url(#af)"/>
-      <a href="#sensors"><rect class="box2" x="30" y="172" width="270" height="58" rx="4"/><text class="tb" x="46" y="196">Sensors</text><text class="s" x="46" y="216">acoustic, radar, camera, RF</text></a>
-      <line class="w" x1="165" y1="230" x2="165" y2="322" marker-end="url(#af)"/>
+      <a href="#sensors"><rect class="box2" x="30" y="96" width="270" height="58" rx="4"/><text class="tb" x="46" y="120">Our sensors</text><text class="s" x="46" y="140">acoustic · RD-03D · camera · RF</text></a>
+      <path class="w" d="M300,125 H318 V338 H302" fill="none" marker-end="url(#af)"/>
+      <rect class="boxp" x="30" y="172" width="270" height="58" rx="4"/><text class="tb" x="46" y="196">Base sensors</text><text class="tpl" x="46" y="216">radar · RF · acoustic · lidar</text>
+      <line class="plan" x1="165" y1="230" x2="165" y2="322" marker-end="url(#ao)"/>
       <a href="https://github.com/H4D-Silent-Sentinel/roaree" target="_blank" rel="noopener"><rect class="box" x="30" y="324" width="270" height="58" rx="4"/><text class="tb" x="46" y="348">ROAREE (C2)</text><text class="s" x="46" y="368">dashboard · audio alert · Tango 2</text></a>
       <line class="w" x1="300" y1="353.0" x2="438" y2="353.0" marker-end="url(#af)"/>
-      <line class="net" x1="165" y1="382" x2="165" y2="474" marker-end="url(#an)"/>
-      <text class="tn" x="175" y="434">CoT (Cursor on Target)</text>
-      <rect class="boxp" x="30" y="476" width="270" height="58" rx="4"/><text class="tb" x="46" y="500">TAK server</text><text class="tpl" x="46" y="520">Team Awareness Kit · not set up</text>
-      <path class="plan" d="M300,505.0 H370 V201.0 H438" marker-end="url(#ao)"/>
-      <path class="plan" d="M300,505.0 H370 V277.0 H438" marker-end="url(#ao)"/>
-      <path class="plan" d="M300,505.0 H370 V429.0 H438" marker-end="url(#ao)"/>
-      <path class="plan" d="M300,505.0 H370 V505.0 H438" marker-end="url(#ao)"/>
-      <text class="tpl" x="306" y="550">track on the map</text>
+      <line class="net" x1="95" y1="382" x2="95" y2="474" marker-end="url(#an)"/>
+      <text class="tn" x="101" y="434">CoT</text>
+      <line class="plan" x1="165" y1="382" x2="165" y2="550" marker-end="url(#ao)"/>
+      <text class="tpl" x="171" y="434">cue</text>
+      <line class="plan" x1="235" y1="382" x2="235" y2="474" marker-end="url(#ao)"/>
+      <text class="tpl" x="241" y="434">ISA</text>
+      <rect class="boxp" x="30" y="476" width="130" height="58" rx="4"/><text class="tb" x="42" y="500">TAK server</text><text class="tpl" x="42" y="520">TAK-CIV · demo</text>
+      <rect class="boxp" x="170" y="476" width="130" height="58" rx="4"/><text class="tb" x="182" y="500">FAAD-C2</text><text class="tpl" x="182" y="520">Army C-UAS C2</text>
+      <rect class="boxp" x="30" y="552" width="270" height="58" rx="4"/><text class="tb" x="46" y="576">Chaser drone</text><text class="tpl" x="46" y="596">interceptor · defeat</text>
+      <path class="plan" d="M95,534 V543 H370 V201.0 H438" marker-end="url(#ao)"/>
+      <path class="plan" d="M95,534 V543 H370 V277.0 H438" marker-end="url(#ao)"/>
+      <path class="plan" d="M95,534 V543 H370 V429.0 H438" marker-end="url(#ao)"/>
+      <path class="plan" d="M95,534 V543 H370 V505.0 H438" marker-end="url(#ao)"/>
+      <text class="tpl" x="306" y="558">track on the map</text>
       <line class="net" x1="1250" y1="581.0" x2="1250" y2="201.0" marker-end="url(#an)"/>
       <line class="pwr" x1="1282" y1="201.0" x2="1282" y2="581.0" marker-end="url(#ap)"/>
       <text class="tn" transform="translate(1242 391.0) rotate(-90)" text-anchor="middle">reports up</text>
