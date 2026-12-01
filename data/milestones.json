@@ -8,6 +8,7 @@
     {"date": "2026-11-24", "status": "done", "title": "C2 node", "detail": "Fuses acoustic, radar and camera reports into a common operating picture."},
     {"date": "2026-11-24", "status": "done", "title": "Radar hardware ordered", "detail": "Ai-Thinker RD-03D 24 GHz radar and ESP32-S3 bridge."},
     {"date": "2026-11-24", "status": "active", "title": "Acoustic node bring-up", "detail": "First node assembled on breadboard. Microphone input under repair."},
+    {"date": "2026-11-30", "status": "done", "title": "Radar hardware received", "detail": "RD-03D radars and ESP32-S3 boards in hand."},
     {"date": "2026-12-01", "status": "planned", "title": "Radar integration", "detail": "RD-03D targets into the C2 node over UDP 47012."},
     {"date": "2026-12-05", "status": "planned", "title": "Multi-sensor bench demo", "detail": "Radar, acoustic and camera detections fused. Track held when radar line of sight is lost."},
     {"date": "2026-12-08", "status": "planned", "title": "System complete", "detail": "Target date."},
