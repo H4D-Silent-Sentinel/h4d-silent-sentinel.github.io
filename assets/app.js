@@ -398,7 +398,7 @@
     $("archive").innerHTML = items.map((i, k) => `
       <li class="${k === 0 ? "current" : ""}">
         <div><b>${esc(fmtDate(i.date))}</b></div>
-        <div class="links">${i.page ? `<a href="${i.page}">Web</a>` : ""}<a href="${base(i.id)}/present" target="_blank" rel="noopener">Present</a><a href="${base(i.id)}/edit" target="_blank" rel="noopener">Open</a></div>
+        <div class="links">${i.page ? `<a href="${i.page}">Web</a>` : ""}${i.id ? `<a href="${base(i.id)}/present" target="_blank" rel="noopener">Present</a><a href="${base(i.id)}/edit" target="_blank" rel="noopener">Open</a>` : ""}</div>
       </li>`).join("");
   }).catch(() => { $("archive").innerHTML = "<li>Briefings unavailable.</li>"; });
 })();
