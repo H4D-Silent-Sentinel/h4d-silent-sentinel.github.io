@@ -101,7 +101,7 @@ circle.ant{fill:var(--lora);stroke:none}
 
 <header style="display:flex;flex-direction:column;gap:6px">
   <h1>Silent Sentinel Demo System</h1>
-  <p class="sub">One building, 4 listening nodes at the corners, 1 radar, 1 camera tracker, 1 RF receiver, fused at the C2. Pins and ports from <code>firmware/node/config.h</code>, <code>radar/</code>, <code>roaree</code>.</p>
+  <p class="sub">One building, 4 listening nodes at the corners, 1 radar, 1 camera detector, 1 RF receiver, fused at the C2. Pins and ports from <code>firmware/node/config.h</code>, <code>radar/</code>, <code>roaree</code>.</p>
 </header>
 
 <section id="terms">
@@ -684,11 +684,11 @@ circle.ant{fill:var(--lora);stroke:none}
       <tr><td>RD-03D → radar station ESP32</td><td>UART 256000 baud, 3.3 V</td><td>up to 3 targets: range, angle, speed</td><td>~10 frames/s</td><td><span class="chip ok">parts received Nov 30</span></td></tr>
       <tr><td>Radar station → base receiver</td><td>LoRa (same channel as nodes)</td><td>radar plots: up to 3 targets, range, azimuth, radial velocity</td><td>5 Hz with targets, 1 Hz idle</td><td><span class="chip wip">firmware compiles</span></td></tr>
       <tr><td>Base receiver → C2</td><td>USB serial → ROAREE <code>radar</code> input</td><td><code>radar</code> plots</td><td>per packet</td><td><span class="chip ok">C2 side done</span></td></tr>
-      <tr><td>Chaser Jetson → C2</td><td>UDP :47010</td><td><code>visual</code>: tracks, bearing, label (empty = heartbeat)</td><td>5 Hz with tracks, 1 Hz idle</td><td><span class="chip wip">runs on Mac, not Jetson</span></td></tr>
-      <tr><td>C2 → chaser Jetson</td><td>UDP :47011</td><td><code>cue</code> per confirmed track · <code>status</code></td><td>≤1 Hz per track · 1 Hz</td><td><span class="chip ok">C2 side done</span></td></tr>
+      <tr><td>Chaser Jetson → C2</td><td>UDP :47010</td><td><code>visual</code>: detections, bearing, label (empty = heartbeat)</td><td>5 Hz with detections, 1 Hz idle</td><td><span class="chip wip">runs on Mac, not Jetson</span></td></tr>
+      <tr><td>C2 → chaser Jetson</td><td>UDP :47011</td><td><code>cue</code> per confirmed drone · <code>status</code></td><td>≤1 Hz per drone · 1 Hz</td><td><span class="chip ok">C2 side done</span></td></tr>
       <tr><td>Pluto → C2</td><td>USB</td><td>IQ samples, 2.4 / 5.8 GHz links</td><td>n/a</td><td><span class="chip no">not integrated</span></td></tr>
       <tr><td>C2 → operator</td><td>browser, localhost</td><td>dashboard :8090, radar scope, map :8080</td><td>live</td><td><span class="chip ok">done</span></td></tr>
-      <tr><td>C2 → TAK</td><td>CoT over UDP</td><td>confirmed tracks</td><td>live</td><td><span class="chip ok">optional</span></td></tr>
+      <tr><td>C2 → TAK</td><td>CoT over UDP</td><td>confirmed drones</td><td>live</td><td><span class="chip ok">optional</span></td></tr>
     </tbody>
   </table></div>
   <p class="def"><b>From → To</b>: sender and receiver. <b>Medium</b>: physical link and settings. <b>Carries</b>: message content. <b>Rate</b>: how often it is sent. <b>State</b>: current build state.</p>
@@ -728,7 +728,7 @@ circle.ant{fill:var(--lora);stroke:none}
       <tr><td>Base receiver</td><td><span class="chip wip">firmware compiles</span></td><td>build, flash <code>base_rx</code>, receive N1</td></tr>
       <tr><td>Radar station</td><td><span class="chip wip">firmware compiles</span> parts received Nov 30</td><td>build on breadboard; flash <code>radar_node</code>, set <code>id</code>; add the station to the site file <code>radars</code></td></tr>
       <tr><td>C2 software</td><td><span class="chip ok">runs on simulated sensors</span></td><td>connect real base receiver</td></tr>
-      <tr><td>Camera / Jetson</td><td><span class="chip wip">Visual-Tracker on Mac webcam</span></td><td>camera source for Jetson; port to CUDA</td></tr>
+      <tr><td>Camera / Jetson</td><td><span class="chip wip">Camera detector on Mac webcam</span></td><td>camera source for Jetson; port to CUDA</td></tr>
       <tr><td>Pluto SDR</td><td><span class="chip no">owned, no software</span></td><td>decide demo role</td></tr>
       <tr><td>Power</td><td><span class="chip no">no power banks</span></td><td>4 banks (team-owned or buy)</td></tr>
     </tbody>

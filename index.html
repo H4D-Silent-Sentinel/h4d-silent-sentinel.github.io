@@ -59,18 +59,18 @@
   <section class="slide statement" id="fusion" data-sec="Fusion">
     <div class="wrap cols">
       <h2 class="xl" data-scramble>Beyond<br>line of sight</h2>
-      <p class="body">Group 1 UAS (unmanned aircraft systems) at low altitude in urban terrain are masked from radar and EO/IR by structures. Detections from <a href="#sensors">all sensors</a> feed one <a href="https://github.com/H4D-Silent-Sentinel/sentinel/blob/main/cuas/tracker.py" target="_blank" rel="noopener">Kalman filter</a> in <a href="https://github.com/H4D-Silent-Sentinel/roaree" target="_blank" rel="noopener">ROAREE</a> (Remote Observation, Autonomous Recognition, and Event Evaluation), the C2 (command and control) software. Target identity is maintained through coverage gaps. ROAREE cues sensors to the predicted position and publishes tracks to TAK (Team Awareness Kit) as CoT (Cursor on Target). <a href="#system">Architecture</a></p>
+      <p class="body">Group 1 UAS (unmanned aircraft systems) at low altitude in urban terrain are masked from radar and EO/IR by structures. Detections from <a href="#sensors">all sensors</a> feed one <a href="https://github.com/H4D-Silent-Sentinel/sentinel/blob/main/cuas/tracker.py" target="_blank" rel="noopener">Kalman filter</a> in <a href="https://github.com/H4D-Silent-Sentinel/roaree" target="_blank" rel="noopener">ROAREE</a> (Remote Observation, Autonomous Recognition, and Event Evaluation), the C2 (command and control) software. Target identity is maintained through coverage gaps. ROAREE cues sensors to the predicted position and publishes drone positions to TAK (Team Awareness Kit) as CoT (Cursor on Target). <a href="#system">Architecture</a></p>
     </div>
   </section>
 
-  <!-- 4 pinned: track and follow, simulation driven by scroll -->
+  <!-- 4 pinned: locate and follow, simulation driven by scroll -->
   <section class="pin" id="capability" data-sec="Capability" data-steps="4" style="--len:5">
     <div class="stage">
       <canvas class="bg" id="scene" data-fx="sim" aria-hidden="true"></canvas>
       <div class="shade-l" aria-hidden="true"></div>
       <div class="wrap stage-in">
         <div class="eyebrow">Capability</div>
-        <h2 data-scramble>Track and Follow</h2>
+        <h2 data-scramble>Locate and Follow</h2>
         <ol class="steps">
           <li><span>01</span>Visual Line of Sight</li>
           <li><span>02</span>Out of radar range</li>
@@ -272,17 +272,17 @@
       <!-- C2 -->
       <rect class="box" x="770" y="190" width="400" height="505" rx="6"/>
       <text class="tb" x="790" y="214">C2</text>
-      <text class="s" x="790" y="232">C2 software: fusion, tracking, cueing</text>
+      <text class="s" x="790" y="232">C2 software: fusion, localization, cueing</text>
       <rect class="box2" x="790" y="250" width="360" height="120" rx="4"/>
       <text class="tb" x="805" y="274">Fusion</text>
       <text class="t" x="805" y="296">acoustic loudness localization</text>
-      <text class="t" x="805" y="316">Kalman tracker: acoustic + radar + camera</text>
+      <text class="t" x="805" y="316">Kalman filter: acoustic + radar + camera</text>
       <text class="t" x="805" y="336">HINT downlink to nodes</text>
-      <text class="t" x="805" y="356">cue to camera tracker</text>
+      <text class="t" x="805" y="356">cue to camera detector</text>
 
       <!-- jetson link -->
       <line class="net" data-link="UDP · chaser camera reports: bearing and label" x1="930" y1="148" x2="930" y2="248" marker-end="url(#an)"/>
-      <line class="net" data-link="UDP · cues to the chaser, 1 per second per confirmed track" data-hz="1" x1="1060" y1="248" x2="1060" y2="148" marker-end="url(#an)"/>
+      <line class="net" data-link="UDP · cues to the chaser, 1 per second per confirmed drone" data-hz="1" x1="1060" y1="248" x2="1060" y2="148" marker-end="url(#an)"/>
       <text class="tn" x="940" y="176">visual</text>
       <text class="tn" x="940" y="192">UDP :47010</text>
       <text class="tn" x="1070" y="176">cue, status</text>
@@ -327,10 +327,10 @@
         <span><i class="lg-plan"></i>Not set up</span>
       </div>
       <figure class="diagram">
-    <svg viewBox="0 0 1344 640" role="img" aria-label="Chain of stakeholders from CENTCOM to deployed personnel. Our sensors and, planned, base sensors feed ROAREE. ROAREE feeds the C-UAS operator, sends the track as CoT to a TAK server and, planned, through ISA to FAAD-C2, and cues the chaser drone interceptor. Reports go up the chain and orders come down.">
+    <svg viewBox="0 0 1344 640" role="img" aria-label="Chain of stakeholders from CENTCOM to deployed personnel. Our sensors and, planned, base sensors feed ROAREE. ROAREE feeds the C-UAS operator, sends the drone position as CoT to a TAK server and, planned, through ISA to FAAD-C2, and cues the chaser drone interceptor. Reports go up the chain and orders come down.">
       <rect class="box" x="440" y="20" width="780" height="58" rx="4"/>
       <text class="tb" x="456" y="44">CENTCOM</text><text class="s" x="456" y="64">U.S. Central Command · sponsor, COL Nate Huston (Ret.)</text>
-      <line class="s-tick" x1="864" y1="32" x2="864" y2="66"/><text class="t" x="880" y="54">Requirement: track custody, open architecture</text>
+      <line class="s-tick" x1="864" y1="32" x2="864" y2="66"/><text class="t" x="880" y="54">Requirement: target custody, open architecture</text>
       <rect class="box" x="440" y="96" width="780" height="58" rx="4"/>
       <text class="tb" x="456" y="120">Host nation</text><text class="s" x="456" y="140">Host / local government · external coordination</text>
       <line class="s-tick" x1="864" y1="108" x2="864" y2="142"/><text class="t" x="880" y="130">Approves what U.S. forces install</text>
@@ -342,7 +342,7 @@
       <line class="s-tick" x1="864" y1="260" x2="864" y2="294"/><text class="t" x="880" y="282">Posture, QRF (quick reaction force) launch</text>
       <rect class="box" x="440" y="324" width="780" height="58" rx="4"/>
       <text class="tb" x="456" y="348">C-UAS operator</text><text class="s" x="456" y="368">Counter-UAS · primary user</text>
-      <line class="s-tick" x1="864" y1="336" x2="864" y2="370"/><text class="t" x="880" y="358">Holds the track, cues sensors</text>
+      <line class="s-tick" x1="864" y1="336" x2="864" y2="370"/><text class="t" x="880" y="358">Holds custody, cues sensors</text>
       <rect class="box" x="440" y="400" width="780" height="58" rx="4"/>
       <text class="tb" x="456" y="424">Intelligence analyst</text><text class="s" x="456" y="444">S2 / ISR (intelligence, surveillance, reconnaissance)</text>
       <line class="s-tick" x1="864" y1="412" x2="864" y2="446"/><text class="t" x="880" y="434">Pattern of life, attribution to the pilot</text>
@@ -373,7 +373,7 @@
       <path class="plan" d="M95,534 V543 H370 V277.0 H438" marker-end="url(#ao)"/>
       <path class="plan" d="M95,534 V543 H370 V429.0 H438" marker-end="url(#ao)"/>
       <path class="plan" d="M95,534 V543 H370 V505.0 H438" marker-end="url(#ao)"/>
-      <text class="tpl" x="306" y="558">track on the map</text>
+      <text class="tpl" x="306" y="558">drone on the map</text>
       <line class="net" x1="1250" y1="581.0" x2="1250" y2="201.0" marker-end="url(#an)"/>
       <line class="pwr" x1="1282" y1="201.0" x2="1282" y2="581.0" marker-end="url(#ap)"/>
       <text class="tn" transform="translate(1242 391.0) rotate(-90)" text-anchor="middle">reports up</text>
@@ -389,13 +389,13 @@
       <div class="tbl mtbl"><table>
         <thead><tr><th>Role</th><th>Equity</th><th>Receives from Silent Sentinel</th><th>State</th></tr></thead>
         <tbody>
-          <tr id="ch-centcom"><td class="role"><b>CENTCOM</b> <span>U.S. Central Command</span></td><td>Track custody across sensors; any sensor can be swapped</td><td><a href="#briefings">Weekly briefings</a>, demo, open interfaces (UDP JSON, CoT)</td><td><span class="chip ok">weekly</span></td></tr>
+          <tr id="ch-centcom"><td class="role"><b>CENTCOM</b> <span>U.S. Central Command</span></td><td>Target custody across sensors; any sensor can be swapped</td><td><a href="#briefings">Weekly briefings</a>, demo, open interfaces (UDP JSON, CoT)</td><td><span class="chip ok">weekly</span></td></tr>
           <tr id="ch-host"><td class="role"><b>Host / local government</b></td><td>No new visible footprint; no diplomatic incidents</td><td>Passive acoustic nodes on existing walls; small roof radars</td><td><span class="chip wip">design</span></td></tr>
-          <tr id="ch-commander"><td class="role"><b>Base commander</b></td><td>Protect people without needlessly halting the mission; sets FPCON (force protection condition)</td><td>The track on the TAK map: fewer, shorter, better-targeted shelter-in-place orders</td><td><span class="chip no">TAK server not set up</span></td></tr>
-          <tr id="ch-fp"><td class="role"><b>Force protection lead</b> <span>base security chief</span></td><td>Continuous track, so the response targets where the drone is now</td><td>The track on the TAK map: position, sources, uncertainty</td><td><span class="chip no">TAK server not set up</span></td></tr>
+          <tr id="ch-commander"><td class="role"><b>Base commander</b></td><td>Protect people without needlessly halting the mission; sets FPCON (force protection condition)</td><td>The drone on the TAK map: fewer, shorter, better-targeted shelter-in-place orders</td><td><span class="chip no">TAK server not set up</span></td></tr>
+          <tr id="ch-fp"><td class="role"><b>Force protection lead</b> <span>base security chief</span></td><td>Continuous custody, so the response targets where the drone is now</td><td>The drone on the TAK map: position, sources, uncertainty</td><td><span class="chip no">TAK server not set up</span></td></tr>
           <tr id="ch-operator"><td class="role"><b>C-UAS operator</b> <span>counter-unmanned aircraft systems</span></td><td>Continuous situational awareness, fast reacquisition</td><td><a href="https://github.com/H4D-Silent-Sentinel/roaree" target="_blank" rel="noopener">ROAREE</a> dashboard, radar scope, proximity audio alert, <a href="https://github.com/H4D-Silent-Sentinel/tango" target="_blank" rel="noopener">Tango 2</a> hand controller</td><td><span class="chip ok">built; not run with hardware</span></td></tr>
-          <tr id="ch-analyst"><td class="role"><b>Intelligence analyst</b> <span>S2 / ISR</span></td><td>Track history for pattern of life and finding the pilot</td><td>ROAREE event log and track history (<code>/state.json</code>); CoT to TAK</td><td><span class="chip wip">log built; TAK not set up</span></td></tr>
-          <tr id="ch-secfor"><td class="role"><b>SECFOR</b> <span>security forces</span></td><td>Actionable location when the track is lost</td><td>The track on ATAK (Android Team Awareness Kit) handhelds</td><td><span class="chip no">TAK server not set up</span></td></tr>
+          <tr id="ch-analyst"><td class="role"><b>Intelligence analyst</b> <span>S2 / ISR</span></td><td>Flight history for pattern of life and finding the pilot</td><td>ROAREE event log and flight history (<code>/state.json</code>); CoT to TAK</td><td><span class="chip wip">log built; TAK not set up</span></td></tr>
+          <tr id="ch-secfor"><td class="role"><b>SECFOR</b> <span>security forces</span></td><td>Actionable location when contact is lost</td><td>The drone on ATAK (Android Team Awareness Kit) handhelds</td><td><span class="chip no">TAK server not set up</span></td></tr>
           <tr id="ch-personnel"><td class="role"><b>Deployed personnel</b></td><td>Warnings that are timely, credible and rare</td><td>Fewer and shorter shelter-in-place orders, decided by the commander</td><td><span class="chip wip">indirect</span></td></tr>
         </tbody>
       </table></div>
@@ -404,14 +404,14 @@
       <h2 class="mmc-h" data-scramble>Mission Model Canvas</h2>
       <div class="mmc">
           <div class="mmc-kp"><h4>Key partners</h4><p class="def">Outside help the mission depends on</p><ul><li>COL Nate Huston (Ret.), <a href="#ch-centcom">CENTCOM</a> (sponsor)</li><li>Lennart Schulze, computer vision researcher</li><li>Alon Simon Levin, PhD, sensor fusion</li><li>Yaron Zussman, sensor integration</li><li>Host-nation stakeholders, through the sponsor</li><li>Radar, camera and RF vendors: ROAREE takes their feeds</li></ul></div>
-          <div class="mmc-ka"><h4>Key activities</h4><p class="def">Work the team does</p><ul><li>Beneficiary interviews</li><li>Build and field-test <a href="#build" data-board="node">acoustic nodes</a></li><li>Node firmware: rotor detection, LoRa reports</li><li>Fusion software: <a href="https://github.com/H4D-Silent-Sentinel/roaree" target="_blank" rel="noopener">ROAREE</a>, one track per drone</li><li>Integrate radar, cameras, RF, TAK</li><li>Chaser onboard AI on the Jetson Orin Nano</li></ul></div>
-          <div class="mmc-kr"><h4>Key resources</h4><p class="def">Hardware, data, people, money</p><ul><li>Acoustic nodes: ESP32-S3, 4 MEMS mics, LoRa (demo: 4)</li><li><a href="#build" data-board="radar">RD-03D radar station</a></li><li>Pluto SDR (RF)</li><li>Jetson Orin Nano</li><li>Public drone-audio and radar-track datasets</li><li>Street maps: OpenStreetMap, Google Earth</li><li>$1,000 class budget</li></ul></div>
-          <div class="mmc-vp"><h4>Value propositions</h4><p class="def">What beneficiaries gain</p><ul><li>One track that holds when a sensor loses the drone</li><li>Cues radar, cameras and the chaser to the drone's position</li><li>Works with sensors bases already own</li><li>~$125 per acoustic node</li><li>Visual tracker: ~94% of frames on target (10 held-out videos)</li></ul></div>
-          <div class="mmc-bs"><h4>Buy-in and support</h4><p class="def">Who must approve or back it</p><ul><li>COL Huston and CENTCOM</li><li>Host-nation coordination: political sensitivity is the key risk</li><li>Operators: tracks must appear in ATAK/TAK</li></ul></div>
+          <div class="mmc-ka"><h4>Key activities</h4><p class="def">Work the team does</p><ul><li>Beneficiary interviews</li><li>Build and field-test <a href="#build" data-board="node">acoustic nodes</a></li><li>Node firmware: rotor detection, LoRa reports</li><li>Fusion software: <a href="https://github.com/H4D-Silent-Sentinel/roaree" target="_blank" rel="noopener">ROAREE</a>, one fused position per drone</li><li>Integrate radar, cameras, RF, TAK</li><li>Chaser onboard AI on the Jetson Orin Nano</li></ul></div>
+          <div class="mmc-kr"><h4>Key resources</h4><p class="def">Hardware, data, people, money</p><ul><li>Acoustic nodes: ESP32-S3, 4 MEMS mics, LoRa (demo: 4)</li><li><a href="#build" data-board="radar">RD-03D radar station</a></li><li>Pluto SDR (RF)</li><li>Jetson Orin Nano</li><li>Public drone-audio and radar datasets</li><li>Street maps: OpenStreetMap, Google Earth</li><li>$1,000 class budget</li></ul></div>
+          <div class="mmc-vp"><h4>Value propositions</h4><p class="def">What beneficiaries gain</p><ul><li>Custody that holds when a sensor loses the drone</li><li>Cues radar, cameras and the chaser to the drone's position</li><li>Works with sensors bases already own</li><li>~$125 per acoustic node</li><li>Camera detector: ~94% of frames on target (10 held-out videos)</li></ul></div>
+          <div class="mmc-bs"><h4>Buy-in and support</h4><p class="def">Who must approve or back it</p><ul><li>COL Huston and CENTCOM</li><li>Host-nation coordination: political sensitivity is the key risk</li><li>Operators: drones must appear in ATAK/TAK</li></ul></div>
           <div class="mmc-de"><h4>Deployment</h4><p class="def">How it reaches use</p><ul><li>Phase 1: acoustic nodes and fusion software at one base</li><li>Phase 2: existing radar, cameras, RF over CoT and SAPIENT</li><li>Phase 3: chaser drone with onboard AI</li><li>Tests: datasets, bench, then field outside NYC airspace</li></ul></div>
           <div class="mmc-be"><h4>Beneficiaries</h4><p class="def">Who gains from it</p><ul><li><a href="#ch-operator">C-UAS operator</a>: primary user</li><li><a href="#ch-fp">Force protection</a>: mission owner</li><li><a href="#ch-secfor">SECFOR</a>: response user</li><li><a href="#ch-personnel">Deployed personnel</a>: protected</li><li><a href="#ch-host">Host / local government</a>: external coordination</li></ul></div>
           <div class="mmc-bc"><h4>Mission budget / cost</h4><p class="def">What it costs</p><ul><li>$1,000 class budget; ~$818 spent (3 orders)</li><li>~$125 per acoustic node</li><li>C2 software runs on any computer</li><li>No custom radar: feeds come from what bases already have</li></ul></div>
-          <div class="mmc-ma"><h4>Mission achievement / impact factors</h4><p class="def">How success is measured</p><ul><li>Risk: hearing rotors through city noise and echoes (multipath)</li><li>Next milestone: one node tells a drone from street noise, then a 4-node test</li><li>Success: track kept through the gap; time to reacquire when the drone reappears</li><li>Visual tracker tested: 0.7% false alarms, 0.15 s average reacquire</li></ul></div>
+          <div class="mmc-ma"><h4>Mission achievement / impact factors</h4><p class="def">How success is measured</p><ul><li>Risk: hearing rotors through city noise and echoes (multipath)</li><li>Next milestone: one node tells a drone from street noise, then a 4-node test</li><li>Success: custody kept through the gap; time to reacquire when the drone reappears</li><li>Camera detector tested: 0.7% false alarms, 0.15 s average reacquire</li></ul></div>
       </div>
       <p class="def">From the <a href="#briefings">12/1 briefing</a>; counts updated to the current build.</p>
     </div>
@@ -479,7 +479,7 @@
   <div class="wrap foot">
     <div class="fcols">
       <div><h4>Documentation</h4><a href="demo-system.html">Build documentation</a><a href="https://wokwi.com/projects/481871526837201921" target="_blank" rel="noopener">Wokwi simulation</a></div>
-      <div><h4>Code</h4><a href="https://github.com/H4D-Silent-Sentinel/" target="_blank" rel="noopener">All repositories</a><a href="https://github.com/H4D-Silent-Sentinel/sentinel">sentinel</a><a href="https://github.com/H4D-Silent-Sentinel/roaree">roaree</a><a href="https://github.com/H4D-Silent-Sentinel/radar">radar</a><a href="https://github.com/H4D-Silent-Sentinel/Visual-Tracker">Visual-Tracker</a></div>
+      <div><h4>Code</h4><a href="https://github.com/H4D-Silent-Sentinel/" target="_blank" rel="noopener">All repositories</a><a href="https://github.com/H4D-Silent-Sentinel/sentinel">sentinel</a><a href="https://github.com/H4D-Silent-Sentinel/roaree">roaree</a><a href="https://github.com/H4D-Silent-Sentinel/radar">radar</a><a href="https://github.com/H4D-Silent-Sentinel/Visual-Tracker">camera detector</a></div>
     </div>
   </div>
   <div class="wrap legal"><span>Silent Sentinel · Hacking for Defense, Columbia University</span></div>
