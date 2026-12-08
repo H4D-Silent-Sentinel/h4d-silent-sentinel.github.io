@@ -173,8 +173,8 @@
   </section>
 
   <div style="display:grid;gap:14px;align-content:start;min-width:0">
-    <section aria-label="Drones">
-      <h2>Drones</h2>
+    <section aria-label="Contacts">
+      <h2>Contacts</h2>
       <div id="tracks"></div>
     </section>
     <section aria-label="What happened">
@@ -335,7 +335,7 @@ function renderPlan(s) {
           <circle cx="${X(t.e)}" cy="${Y(t.n)}" r="6" fill="${c}"/>
           ${(() => {  // near the right edge, put the name on the left of the dot so it isn't cut off
             const left = X(t.e) > W - 190, lx = left ? X(t.e) - 10 : X(t.e) + 10, a = left ? 'end' : 'start';
-            return `<text x="${lx}" y="${Y(t.n) - 10}" text-anchor="${a}" fill="${c}" font-size="12" font-weight="700">${esc(t.designation || 'Possible')}${t.fresh ? '' : ' (last estimate)'}</text>
+            return `<text x="${lx}" y="${Y(t.n) - 10}" text-anchor="${a}" fill="${c}" font-size="12" font-weight="700">${esc(t.designation || (t.identified === false ? 'Unidentified' : 'Possible'))}${t.fresh ? '' : ' (last estimate)'}</text>
           <text x="${lx}" y="${Y(t.n) + 4}" text-anchor="${a}" fill="${c}" font-size="11">${t.fresh ? esc(t.seen_by.join(' + ')) : 'coasting'}</text>`;
           })()}`;
   }
